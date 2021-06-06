@@ -66,7 +66,6 @@ dapr
   - `spec` --> 
     - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
        - https://docs.dapr.io/getting-started/configure-state-pubsub/
-       - `kind` --> 宣告此配置檔類型，`Component`代表這是元件配置檔案
     - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
 * `config.yaml` -> 在Docker Compose配置Dapr Service主要會用到。
   - Dapr app主配置檔
