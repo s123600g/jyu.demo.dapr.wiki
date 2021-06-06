@@ -1,5 +1,5 @@
 簡介關於Demo使用的Dapr與Docker Compose設置。 <br/>
-在Docker Compose配置內，每一個Web Api都會搭配一個跟它對應的Dapr App容器服務作為一個組合，在Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。
+在Docker Compose配置內，每一個Web Api都會搭配一個跟它對應的Dapr App容器服務作為一個組合，在Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。 <br/>
 環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。
 
 # Dapr
@@ -46,10 +46,10 @@ dapr
 * `bin/`
 * `components/` -> 在Docker Compose配置Dapr Service主要會用到。
   - https://docs.dapr.io/operations/components/component-schema/
-  - 放置各種類型元件配置檔，在CLI預設初始化情況下，只會產出以下元件，此範例也只會使用預設產出的元件。
-  - `kind` -> 宣告此配置檔類型，`Component`代表這是元件配置檔案
+  - 放置各種類型元件配置檔，在Dapr CLI預設初始化情況下，只會產出以下元件，此範例也只會使用預設產出的元件。
+  - `kind` -> 宣告此配置檔類型，**Component**代表這是元件配置檔案
   - `metadata` -> 宣告此元件基本描述資料。
-    - `name` -> 命名元件的名稱，這裡跟Dapr的add-id是不一樣的，每個元件都有自己的名稱依據此設置。
+    - `name` -> 命名元件的名稱，這裡跟Dapr的app-id是不一樣的，每個元件都有自己的名稱依據此設置。
     - `namespace` -> 命名元件的作用域名稱，如果Host環境內有設置`NAMESPACE`還境變數，依據此環境變數的值載入有符合的作用域名稱元件。
       - https://docs.dapr.io/operations/components/component-scopes/#namespaces
     - `spec` -> 宣告此元件各項資源配置。
@@ -84,8 +84,17 @@ dapr
             - `value: redis:6379` -> 存放Redis連結位址，使用預設Redis容器開放的Port**6379**。
           - `name: redisPassword` -> 設置存放Redis連結設置密碼參數名稱。
             - `value: ""` -> 預設Redis沒有設置任何密碼，所以預設值是空值。
-* `config.yaml` -> 在Docker Compose配置Dapr Service主要會用到。
-  - Dapr app主配置檔
-
+* `config.yaml` -> Dapr app主配置檔，在Docker Compose配置Dapr Service主要會用到。
+  - https://docs.dapr.io/operations/configuration/configuration-overview/
+  - 在Dapr CLI預設初始化情況下產製出來。
+  - `kind` -> 宣告此配置檔類型，**Configuration**代表這是Dapr App主體配置檔。
+  - `metadata` -> 宣告此配置檔基本描述資料。
+    - `name` -> 命名配置檔名稱，這裡跟Dapr的app-id是不一樣的。
+  - `spec` -> 宣告此配置檔各項資源配置。
+    - `tracing` -> 配置Dapr app追蹤每一個請求流程過程記錄，凡走過必定會留下痕跡，這裡配置如何保存痕跡設定。
+      - https://docs.dapr.io/operations/configuration/configuration-overview/#tracing
+      - `samplingRate` -> 設置追蹤採樣每個流程節點頻率，內容值是0 ~ 1之間，如果設置為0代表不追蹤任何流程節點。
+      - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
+        - `endpointAddress`
 
 # Docker Compose
