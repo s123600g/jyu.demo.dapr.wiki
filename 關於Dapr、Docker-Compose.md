@@ -88,17 +88,4 @@ dapr
   - Dapr app主配置檔
 
 
-## Docker Compose
-
-
-# (二)專案建置
-
-## 導入NLog
-
-## 導入Dapr .NET SDK
-
-# (三)Dapr實作
-
-## 發佈訊息
-
-## 訂閱主題
+# Docker Compose
