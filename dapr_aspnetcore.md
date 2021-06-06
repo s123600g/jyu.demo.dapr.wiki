@@ -1,4 +1,5 @@
-簡介關於Demo使用的Dapr與Docker Compose設置結合的Asp.net Core Microservices範例。
+簡介關於Demo使用的Dapr與Docker Compose設置結合的Asp.net Core Microservices範例。 <br/>
+環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。
 
 # (一)關於Dapr、Docker Compose
 簡介關於Demo使用的Dapr與Docker Compose設置。 <br/>
@@ -21,6 +22,58 @@
   - https://kucw.github.io/blog/2020/11/rabbitmq/
   - https://ithelp.ithome.com.tw/articles/10239223
 
+### Step 1. Install the Dapr CLI
+> Install the Dapr CLI <br/>
+> https://docs.dapr.io/getting-started/install-dapr-cli/
+
+* Windows
+```shell=
+powershell -Command "iwr -useb https://raw.githubusercontent.com/dapr/cli/master/install/install.ps1 | iex"
+```
+
+安裝完畢後執行以下指令確認有安裝完成
+```shell=
+dapr
+```
+
+### Step 2. Initialize Dapr for environment by CLI
+> Initialize Dapr in your local environment <br/>
+> https://docs.dapr.io/getting-started/install-dapr-selfhost/
+
+剛安裝好Dapr需要運行初始化配置，目的是為了取得基本環境下配置檔案，Dapr配置檔內容是Yaml格式。 <br/>
+在Windows下會存放在User目錄底下`.dapr/`，可以在檔案總管位置輸入以下位置
+```
+%userprofile%/.dapr/
+```
+在`.dapr/`內檔案結構如下
+* `bin/`
+* `components/` -> 在Docker Compose配置Dapr Service主要會用到。
+  - https://docs.dapr.io/operations/components/component-schema/
+  - 放置各種類型元件配置檔，在CLI預設初始化情況下，只會產出以下元件，此範例也只會使用預設產出的元件。
+  - `kind` -> 宣告此配置檔類型，`Component`代表這是元件配置檔案
+  - `metadata` -> 宣告此元件基本描述資料，預設會有以下配置
+    - `name` -> 命名元件的名稱，這裡跟Dapr的add-id是不一樣的，每個元件都有自己的名稱依據此設置。
+    - `namespace` -> 命名元件的作用域名稱，如果Host環境內有設置`NAMESPACE`還境變數，依據此環境變數的值載入有符合的作用域名稱元件。
+      - https://docs.dapr.io/operations/components/component-scopes/#namespaces
+    - `spec` -> 宣告此元件各項資源配置。
+      - `type` -> 配置元件的類型，主項有`state`、'pubsub'，子項就是使用的資源，格視為`主項.子項`。
+        - `state.redis` -> 配置狀態紀錄儲存體是用Redis。
+        -  `pubsub.rabbitmq` -> 配置message queue代理處理是用Rabbitmq。
+      - `version` -> 配置元件版本號。
+      - `metadata` -> 配置元件類型下必要的資源參數設置，還有其他自訂參數配置。
+        - `name` -> 資源參數名稱
+        - `value` -> 資源參數內容
+  - `spec` --> 
+    - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
+       - https://docs.dapr.io/getting-started/configure-state-pubsub/
+       - `kind` --> 宣告此配置檔類型，`Component`代表這是元件配置檔案
+    - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
+* `config.yaml` -> 在Docker Compose配置Dapr Service主要會用到。
+  - Dapr app主配置檔
+
+
+## Docker Compose
+
 
 # (二)專案建置
 
@@ -28,7 +81,7 @@
 
 ## 導入Dapr .NET SDK
 
-# (三)Dapr Pub/Sub實作
+# (三)Dapr實作
 
 ## 發佈訊息
 
