@@ -77,7 +77,16 @@ dapr
     - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
       - https://docs.dapr.io/operations/components/setup-state-store/
       - `metadata`
+        - `name` -> 預設命名元件名稱為**statestore**
+        - `namespace` -> 預設不命名作用域。
       - `spec`
+        - `type` -> 設置元件使用的資源為**Redis**，`state.redis`。
+        - `version` -> 預設元件版本號為**v1**。
+        - `metadata` -> 設置使用的資源參數配置。
+          - `name: redisHost` -> 設置存放Redis連結位址參數名稱。
+            - `value: redis:6379` -> 存放Redis連結位址，使用預設Redis容器開放的Port**6379**。
+          - `name: redisPassword` -> 設置存放Redis連結設置密碼參數名稱。
+            - `value: ""` -> 預設Redis沒有設置任何密碼，所以預設值是空值。
 * `config.yaml` -> 在Docker Compose配置Dapr Service主要會用到。
   - Dapr app主配置檔
 
