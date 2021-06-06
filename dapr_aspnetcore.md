@@ -51,7 +51,7 @@ dapr
   - https://docs.dapr.io/operations/components/component-schema/
   - 放置各種類型元件配置檔，在CLI預設初始化情況下，只會產出以下元件，此範例也只會使用預設產出的元件。
   - `kind` -> 宣告此配置檔類型，`Component`代表這是元件配置檔案
-  - `metadata` -> 宣告此元件基本描述資料，預設會有以下配置
+  - `metadata` -> 宣告此元件基本描述資料。
     - `name` -> 命名元件的名稱，這裡跟Dapr的add-id是不一樣的，每個元件都有自己的名稱依據此設置。
     - `namespace` -> 命名元件的作用域名稱，如果Host環境內有設置`NAMESPACE`還境變數，依據此環境變數的值載入有符合的作用域名稱元件。
       - https://docs.dapr.io/operations/components/component-scopes/#namespaces
@@ -63,10 +63,21 @@ dapr
       - `metadata` -> 配置元件類型下必要的資源參數設置，還有其他自訂參數配置。
         - `name` -> 資源參數名稱
         - `value` -> 資源參數內容
-  - `spec` --> 
     - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
-       - https://docs.dapr.io/getting-started/configure-state-pubsub/
+       - https://docs.dapr.io/operations/components/setup-pubsub/
+       - `metadata`
+         - `name` -> 預設命名元件名稱為**pubsub**
+         - `namespace` -> 預設不命名作用域。
+       - `spec`
+         - `type` -> 設置元件使用的資源為**rabbitmq**，`pubsub.rabbitmq`。
+         - `version` -> 預設元件版本號為**v1**。
+         - `metadata` -> 設置使用的資源參數配置。
+           - `name: host` -> 設置存放rabbitmq連結位址參數名稱。
+             - `value: "amqp://rabbitmq:5672"` -> 存放rabbitmq連結位址，使用預設rabbitmq容器開放的Port**5672**。
     - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
+      - https://docs.dapr.io/operations/components/setup-state-store/
+      - `metadata`
+      - `spec`
 * `config.yaml` -> 在Docker Compose配置Dapr Service主要會用到。
   - Dapr app主配置檔
 
