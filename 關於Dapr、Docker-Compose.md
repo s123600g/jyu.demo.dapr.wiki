@@ -1,11 +1,8 @@
-簡介關於Demo使用的Dapr與Docker Compose設置結合的Asp.net Core Microservices範例。 <br/>
-環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。
-
-# (一)關於Dapr、Docker Compose
 簡介關於Demo使用的Dapr與Docker Compose設置。 <br/>
 在Docker Compose配置內，每一個Web Api都會搭配一個跟它對應的Dapr App容器服務作為一個組合，在Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。
+環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。
 
-## Dapr
+# Dapr
 此Demo實作Dapr以下元件區塊
 * 服務調用(Service invocation)
   - Sidecar結構運行Dapr apps，每個Dapr app之間以app-id作為互相溝通連結參考。
