@@ -96,5 +96,3 @@ dapr
       - `samplingRate` -> 設置追蹤採樣每個流程節點頻率，內容值是0 ~ 1之間，如果設置為0代表不追蹤任何流程節點。
       - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
         - `endpointAddress`
-
-# Docker Compose
