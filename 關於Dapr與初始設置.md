@@ -154,6 +154,8 @@ spec:
 * `dapr_zipkin`
 * `dapr_redis`
 
+![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/dapr/dapr_init_docker.PNG)
+
 > 可以透過Docker Desktop 或在終端機下`docker ps -a`來檢視 <br/>
 > 到這裡可以去玩玩官方的教學，從Use the Dapr API開始。 <br/>
 > https://docs.dapr.io/getting-started/get-started-api/
