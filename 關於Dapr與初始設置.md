@@ -94,5 +94,7 @@ dapr
     - `tracing` -> 配置Dapr app追蹤每一個請求流程過程記錄，凡走過必定會留下痕跡，這裡配置如何保存痕跡設定。
       - https://docs.dapr.io/operations/configuration/configuration-overview/#tracing
       - `samplingRate` -> 設置追蹤採樣每個流程節點頻率，內容值是0 ~ 1之間，如果設置為0代表不追蹤任何流程節點。
+         - https://docs.dapr.io/developing-applications/building-blocks/observability/tracing-overview/#configuration
       - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
-        - `endpointAddress`
+        - https://zipkin.io/
+        - `endpointAddress` -> zipkin服務位址。
