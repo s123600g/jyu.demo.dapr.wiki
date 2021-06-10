@@ -1,6 +1,8 @@
 簡介關於Demo使用的Dapr與Docker Compose設置。 <br/>
 在Docker Compose配置內，每一個Web Api都會搭配一個跟它對應的Dapr App容器服務作為一個組合，在Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。 <br/>
-環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。
+環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。 <br/>
+
+這裡完成後會跟關於Docker Compose設置 Wiki內後面步驟會有關連。
 
 # Dapr
 此Demo實作Dapr以下元件區塊
@@ -19,7 +21,7 @@
   - https://kucw.github.io/blog/2020/11/rabbitmq/
   - https://ithelp.ithome.com.tw/articles/10239223
 
-### Step 1. Install the Dapr CLI
+## Step 1. Install the Dapr CLI
 > Install the Dapr CLI <br/>
 > https://docs.dapr.io/getting-started/install-dapr-cli/
 
@@ -33,7 +35,7 @@ powershell -Command "iwr -useb https://raw.githubusercontent.com/dapr/cli/master
 dapr
 ```
 
-### Step 2. Initialize Dapr for environment by CLI
+## Step 2. Initialize Dapr for environment by CLI
 > Initialize Dapr in your local environment <br/>
 > https://docs.dapr.io/getting-started/install-dapr-selfhost/
 
@@ -98,3 +100,60 @@ dapr
       - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
         - https://zipkin.io/
         - `endpointAddress` -> zipkin服務位址。
+### 預設Yaml配置內容
+`config.yaml`
+```yaml=
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: daprConfig
+spec:
+  tracing:
+    samplingRate: "1"
+    zipkin:
+      endpointAddress: http://zipkin:9411/api/v2/spans
+
+```
+`pubsub.yaml`
+```
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: pubsub
+  # namespace: default
+spec:
+  type: pubsub.rabbitmq
+  version: v1
+  metadata:
+  - name: host
+    value: "amqp://rabbitmq:5672"
+  - name: durable
+    value: true
+```
+`statestore.yaml`
+```
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: statestore
+spec:
+  type: state.redis
+  version: v1
+  metadata:
+  - name: redisHost
+    value: redis:6379
+  - name: redisPassword
+    value: ""
+  - name: actorStateStore
+    value: "true"
+```
+
+## Final
+當Dapr initialize之後，可以在Docker容器服務中看到以下三個服務
+* `dapr_placement`
+* `dapr_zipkin`
+* `dapr_redis`
+
+> 可以透過Docker Desktop 或在終端機下`docker ps -a`來檢視 <br/>
+> 到這裡可以去玩玩官方的教學，從Use the Dapr API開始。 <br/>
+> https://docs.dapr.io/getting-started/get-started-api/
