@@ -2,7 +2,7 @@
 在Docker Compose配置內，每一個Web Api都會搭配一個跟它對應的Dapr App容器服務作為一個組合，在Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。 <br/>
 環境操作都是在Windows 10底下進行，有些指令只以Windows環境指令進行執行。 <br/>
 
-這裡完成後會跟關於Docker Compose設置 Wiki內後面步驟會有關連。
+這裡完成後會跟關於Docker Compose初始設置 Wiki內後面步驟會有關連。
 
 # Dapr
 此Demo實作Dapr以下元件區塊
