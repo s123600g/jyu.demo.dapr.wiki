@@ -14,7 +14,7 @@ https://docs.microsoft.com/zh-tw/visualstudio/containers/tutorial-multicontainer
 ### Step 3. 更改Visual Studio 2019目標
 將偵錯目標從專案名稱改為-->`Docker Compose`，啟動專案偵錯進行初次建置。
 ![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/docker/docker_vs_build.jpg)
-
+![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/docker/docker_vs_run.jpg)
 
 # 相關參考
 * [在 Docker 容器中裝載 ASP.NET Core](https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/docker/?view=aspnetcore-3.1)
