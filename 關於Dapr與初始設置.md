@@ -1,6 +1,6 @@
 簡介關於Demo使用的Dapr與Docker Compose設置。 <br/>
 在Docker Compose配置內，每個Web Api服務都會搭配一個跟它對應的Dapr App服務作為一個組合，在容器環境下Web Api之間互相溝通皆透過各自對應的Dapr App作為兩方之間代理溝通橋梁。 <br/>
-環境操作都是在Windows 10底下進行，有些指令以Windows環境指令執行。 <br/>
+環境操作都是在Windows 10底下進行，操作指令以Windows環境指令執行。 <br/>
 
 這裡完成後會跟關於[關於Docker Compose初始設置](https://github.com/s123600g/jyu.demo.dapr/wiki/%E9%97%9C%E6%96%BCDocker-Compose%E5%88%9D%E5%A7%8B%E8%A8%AD%E7%BD%AE)Wiki內後面步驟會有關連。
 
@@ -34,6 +34,7 @@ powershell -Command "iwr -useb https://raw.githubusercontent.com/dapr/cli/master
 ```shell=
 dapr
 ```
+![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/dapr/dapr_command_start.PNG)
 
 ## Step 2. Initialize Dapr for environment by CLI
 > Initialize Dapr in your local environment <br/>
