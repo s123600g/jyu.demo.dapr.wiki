@@ -16,10 +16,34 @@ https://docs.microsoft.com/zh-tw/visualstudio/containers/tutorial-multicontainer
 ![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/docker/docker_vs_build.jpg)
 ![](https://github.com/s123600g/jyu.demo.dapr/blob/main/wiki_images/docker/docker_vs_run.jpg)
 
+# docker-compose
+專案內會有以下檔案
+* `docker-compose.yml`
+  - 用來設置定義容器基本服務。
+* `docker-compose.override.yml`
+  - 用來擴充docker-compose.yml內基本服務設置。
+* `launchSettings.json`
+  - 管理VS去偵錯Docker Compose設定。
+  - 控制哪些服務在VS運行Debug情況下進行啟動載入偵錯模式，哪些服務進行啟動載入不偵錯控制。
+  - 控制VS運行Debug情況下預設服務是哪一個專案、預設動作、預設開啟位址。
+
+基本服務：
+* `rabbitmq`
+* `redis`
+* `zipkin`
+* `dapr-placement`
+
+專案服務：
+* `dapr_aspnetcore`
+* `dapr_aspnetcore-dapr`
+* `MainWebApi`
+* `MainWebApi-dapr`
+
+
 # 相關參考
 * [在 Docker 容器中裝載 ASP.NET Core](https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/docker/?view=aspnetcore-3.1)
 * [ASP.NET Core 的 Docker 映像](https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/docker/building-net-docker-images?view=aspnetcore-3.1)
-
+* [管理 Docker Compose 的啟動設定檔](https://docs.microsoft.com/zh-tw/visualstudio/containers/launch-profiles?view=vs-2019)
 
 
 
