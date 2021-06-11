@@ -49,6 +49,15 @@ dapr
 * `components/` -> 在Docker Compose配置Dapr Service主要會用到。
   - https://docs.dapr.io/operations/components/component-schema/
   - 放置各種類型元件配置檔，在Dapr CLI預設初始化情況下，只會產出以下元件，此範例也只會使用預設產出的元件。
+  - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
+     - https://docs.dapr.io/operations/components/setup-pubsub/
+  - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
+     - https://docs.dapr.io/operations/components/setup-state-store/
+* `config.yaml` -> Dapr app主配置檔，在Docker Compose配置Dapr Service主要會用到。
+  - https://docs.dapr.io/operations/configuration/configuration-overview/
+  - 在Dapr CLI預設初始化情況下產製出來。
+
+### Component
   - `kind` -> 宣告此配置檔類型，**Component**代表這是元件配置檔案
   - `metadata` -> 宣告此元件基本描述資料。
     - `name` -> 命名元件的名稱，這裡跟Dapr的app-id是不一樣的，每個元件都有自己的名稱依據此設置。
@@ -62,16 +71,16 @@ dapr
       - `metadata` -> 配置元件類型下必要的資源參數設置，還有其他自訂參數配置。
         - `name` -> 資源參數名稱
         - `value` -> 資源參數內容
-    - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
-       - https://docs.dapr.io/operations/components/setup-pubsub/
-    - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
-      - https://docs.dapr.io/operations/components/setup-state-store/
-* `config.yaml` -> Dapr app主配置檔，在Docker Compose配置Dapr Service主要會用到。
-  - https://docs.dapr.io/operations/configuration/configuration-overview/
-  - 在Dapr CLI預設初始化情況下產製出來。
+
+### Configuration
+- `kind` -> 宣告此配置檔類型，**Configuration**代表這是Dapr App主體配置檔。
+- `metadata` -> 宣告此配置檔基本描述資料。
+   - `name` -> 命名配置檔名稱，這裡跟Dapr的app-id是不一樣的。
+- `spec` -> 宣告此配置檔各項資源配置。
+  - https://docs.dapr.io/operations/configuration/configuration-overview/#sidecar-configuration-settings
 
 ### 預設Yaml配置內容
-`config.yaml`
+**config.yaml**
 ```yaml=
 apiVersion: dapr.io/v1alpha1
 kind: Configuration
