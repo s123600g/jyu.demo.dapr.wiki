@@ -35,9 +35,13 @@ https://docs.microsoft.com/zh-tw/visualstudio/containers/tutorial-multicontainer
 
 專案服務：
 * `dapr_aspnetcore`
+  - 公告訊息處理服務
 * `dapr_aspnetcore-dapr`
+  - 作為公告訊息處理服務Dapr Sidecar，透過此Dapr來接收另一端API請求。
 * `MainWebApi`
+  - 模擬另一端對外API，用來跟公告訊息處理服務做請求。
 * `MainWebApi-dapr`
+  - 作為MainWebApi服務Dapr Sidecar，透過此Dapr來跟dapr_aspnetcore-dapr做溝通。
 
 
 # 相關參考
