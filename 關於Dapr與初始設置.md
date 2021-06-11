@@ -64,42 +64,12 @@ dapr
         - `value` -> 資源參數內容
     - `pubsub.yaml` -> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
        - https://docs.dapr.io/operations/components/setup-pubsub/
-       - `metadata`
-         - `name` -> 預設命名元件名稱為**pubsub**
-         - `namespace` -> 預設不命名作用域。
-       - `spec`
-         - `type` -> 設置元件使用的資源為**rabbitmq**，`pubsub.rabbitmq`。
-         - `version` -> 預設元件版本號為**v1**。
-         - `metadata` -> 設置使用的資源參數配置。
-           - `name: host` -> 設置存放rabbitmq連結位址參數名稱。
-             - `value: "amqp://rabbitmq:5672"` -> 存放rabbitmq連結位址，使用預設rabbitmq容器開放的Port**5672**。
     - `statestore.yaml` --> Dapr的發佈/訂閱 (Publish & subscribe)元件配置檔案。
       - https://docs.dapr.io/operations/components/setup-state-store/
-      - `metadata`
-        - `name` -> 預設命名元件名稱為**statestore**
-        - `namespace` -> 預設不命名作用域。
-      - `spec`
-        - `type` -> 設置元件使用的資源為**Redis**，`state.redis`。
-        - `version` -> 預設元件版本號為**v1**。
-        - `metadata` -> 設置使用的資源參數配置。
-          - `name: redisHost` -> 設置存放Redis連結位址參數名稱。
-            - `value: redis:6379` -> 存放Redis連結位址，使用預設Redis容器開放的Port**6379**。
-          - `name: redisPassword` -> 設置存放Redis連結設置密碼參數名稱。
-            - `value: ""` -> 預設Redis沒有設置任何密碼，所以預設值是空值。
 * `config.yaml` -> Dapr app主配置檔，在Docker Compose配置Dapr Service主要會用到。
   - https://docs.dapr.io/operations/configuration/configuration-overview/
   - 在Dapr CLI預設初始化情況下產製出來。
-  - `kind` -> 宣告此配置檔類型，**Configuration**代表這是Dapr App主體配置檔。
-  - `metadata` -> 宣告此配置檔基本描述資料。
-    - `name` -> 命名配置檔名稱，這裡跟Dapr的app-id是不一樣的。
-  - `spec` -> 宣告此配置檔各項資源配置。
-    - `tracing` -> 配置Dapr app追蹤每一個請求流程過程記錄，凡走過必定會留下痕跡，這裡配置如何保存痕跡設定。
-      - https://docs.dapr.io/operations/configuration/configuration-overview/#tracing
-      - `samplingRate` -> 設置追蹤採樣每個流程節點頻率，內容值是0 ~ 1之間，如果設置為0代表不追蹤任何流程節點。
-         - https://docs.dapr.io/developing-applications/building-blocks/observability/tracing-overview/#configuration
-      - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
-        - https://zipkin.io/
-        - `endpointAddress` -> zipkin服務位址。
+
 ### 預設Yaml配置內容
 `config.yaml`
 ```yaml=
@@ -114,7 +84,19 @@ spec:
       endpointAddress: http://zipkin:9411/api/v2/spans
 
 ```
-`pubsub.yaml`
+- `kind` -> 宣告此配置檔類型，**Configuration**代表這是Dapr App主體配置檔。
+- `metadata` -> 宣告此配置檔基本描述資料。
+   - `name` -> 命名配置檔名稱，這裡跟Dapr的app-id是不一樣的。
+- `spec` -> 宣告此配置檔各項資源配置。
+   - `tracing` -> 配置Dapr app追蹤每一個請求流程過程記錄，凡走過必定會留下痕跡，這裡配置如何保存痕跡設定。
+      - https://docs.dapr.io/operations/configuration/configuration-overview/#tracing
+      - `samplingRate` -> 設置追蹤採樣每個流程節點頻率，內容值是0 ~ 1之間，如果設置為0代表不追蹤任何流程節點。
+         - https://docs.dapr.io/developing-applications/building-blocks/observability/tracing-overview/#configuration
+      - `zipkin` -> 預設採用`zipkin`作為保存每個流程節點過程紀錄。
+        - https://zipkin.io/
+        - `endpointAddress` -> zipkin服務位址。
+
+**pubsub.yaml**
 ```
 apiVersion: dapr.io/v1alpha1
 kind: Component
@@ -130,7 +112,18 @@ spec:
   - name: durable
     value: true
 ```
-`statestore.yaml`
+- `metadata`
+   - `name` -> 預設命名元件名稱為**pubsub**
+   - `namespace` -> 預設不命名作用域。
+- `spec`
+   - `type` -> 設置元件使用的資源為**rabbitmq**，`pubsub.rabbitmq`。
+   - `version` -> 預設元件版本號為**v1**。
+   - `metadata` -> 設置使用的資源參數配置。
+      - `name: host` -> 設置存放rabbitmq連結位址參數名稱。
+        - `value: "amqp://rabbitmq:5672"` -> 存放rabbitmq連結位址，使用預設rabbitmq容器開放的Port**5672**。
+
+
+**statestore.yaml**
 ```
 apiVersion: dapr.io/v1alpha1
 kind: Component
@@ -147,6 +140,17 @@ spec:
   - name: actorStateStore
     value: "true"
 ```
+- `metadata`
+   - `name` -> 預設命名元件名稱為**statestore**
+   - `namespace` -> 預設不命名作用域。
+- `spec`
+   - `type` -> 設置元件使用的資源為**Redis**，`state.redis`。
+   - `version` -> 預設元件版本號為**v1**。
+   - `metadata` -> 設置使用的資源參數配置。
+      - `name: redisHost` -> 設置存放Redis連結位址參數名稱。
+         - `value: redis:6379` -> 存放Redis連結位址，使用預設Redis容器開放的Port**6379**。
+      - `name: redisPassword` -> 設置存放Redis連結設置密碼參數名稱。
+         - `value: ""` -> 預設Redis沒有設置任何密碼，所以預設值是空值。
 
 ## Final
 當Dapr initialize之後，可以在Docker容器服務中看到以下三個服務
